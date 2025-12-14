@@ -1,0 +1,73 @@
+/* styles.css */
+
+/* Reset some default styles */
+body, h1, h2, h3, p, ul, li {
+    margin: 0;
+    padding: 0;
+    list-style: none; /* Remove default list styles */
+    font-family: Arial, sans-serif;
+}
+
+/* Body styles */
+body {
+    background-color: #f9f9f9; /* Light background */
+    color: #333; /* Dark text color */
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Header styles */
+h1 {
+    text-align: center;
+    color: #007bff; /* Blue color for the header */
+    margin-bottom: 20px;
+}
+
+/* Product list styles */
+ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items */
+}
+
+li {
+    background: white; /* White background for product items */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 5px; /* Rounded corners */
+    margin: 10px 0;
+    padding: 15px;
+    width: 300px; /* Fixed width for product items */
+    text-align: center; /* Center text */
+    transition: transform 0.3s, box-shadow 0.3s; /* Animation on hover */
+}
+
+li:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Shadow effect on hover */
+}
+
+/* Link styles */
+a {
+    text-decoration: none; /* Remove underline */
+    color: #007bff; /* Blue color for links */
+    font-weight: bold; /* Bold text */
+    transition: color 0.3s; /* Animation on hover */
+}
+
+a:hover {
+    color: #0056b3; /* Darker blue on hover */
+}
+
+/* Price styles */
+.price {
+    font-size: 1.2em; /* Larger font size for price */
+    color: #28a745; /* Green color for price */
+    margin-top: 5px; /* Space above price */
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    li {
+        width: 90%; /* Full width on smaller screens */
+    }
+}

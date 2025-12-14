@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/order_confirmation.css' %}">
+</head>
+<body>
+    <div class="confirmation-container">
+        <h1>Thank You for Your Order!</h1>
+        <p>Your order has been placed successfully. We'll notify you once it ships.</p>
+        <a href="{% url 'home' %}" class="return-home">Return to Homepage</a>
+    </div>
+</body>
+</html>

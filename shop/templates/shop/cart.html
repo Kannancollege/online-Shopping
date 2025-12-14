@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/cart_styles.css' %}">
+</head>
+<body>
+    <div class="cart-container">
+        <h1>Your Cart</h1>
+
+        <!-- Flash Messages -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if cart_items %}
+            <form method="POST">
+                {% csrf_token %}
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>${{ item.product.price|floatformat:2 }}</td>
+                                <td>
+                                    <input type="number" name="quantity_{{ item.id }}" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="quantity-input">
+                                </td>
+                                <td>${{ item.subtotal|floatformat:2 }}</td>
+                                <td>
+                                    <a href="{% url 'remove_from_cart' item.id %}" class="remove-btn">Remove</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="total-row">Total</td>
+                            <td>${{ total_price|floatformat:2 }}</td>
+                            <td></td>
+                        </tr>
+                        {% if discount %}
+                            <tr>
+                                <td colspan="3" class="total-row">Discount</td>
+                                <td>-${{ discount|floatformat:2 }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="total-row grand-total">Grand Total</td>
+                                <td>${{ grand_total|floatformat:2 }}</td>
+                                <td></td>
+                            </tr>
+                        {% endif %}
+                    </tfoot>
+                </table>
+
+                <!-- Cart Action Bar -->
+                <div class="cart-action-bar">
+                    <a href="/" class="continue-shopping-btn">Continue Shopping</a>
+                    <button type="submit" name="action" value="update_quantity" class="glow-btn">Update Quantities</button>
+                    <button type="submit" name="action" value="clear_cart" class="danger-btn glow-btn">Clear Cart</button>
+                    <a href="{% url 'checkout' %}">
+                        <button type="button" class="checkout-btn glow-btn">Proceed to Checkout</button>
+                    </a>
+                </div>
+            </form>
+
+            <!-- Coupon Section -->
+            <form method="POST" class="coupon-form">
+                {% csrf_token %}
+                <div class="coupon-section">
+                    <label for="coupon_code">Coupon Code:</label>
+                    <input type="text" name="coupon_code" id="coupon_code" required class="coupon-input">
+                    <button type="submit" name="action" value="apply_coupon" class="glow-btn">Apply Coupon</button>
+                </div>
+            </form>
+        {% else %}
+            <p class="empty-cart">Your cart is empty. <a href="/">Continue shopping.</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+

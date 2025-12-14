@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shop - Home</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to the Online Shop</h1>
+    </header>
+    <nav>
+        <a href="{% url 'view_cart' %}">Cart</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'checkout' %}">Checkout</a>
+    </nav>
+    <div class="container">
+        <h2>Categories</h2>
+        <div class="categories-grid">
+            {% for category in categories %}
+            <div class="category-card">
+                <a href="{% url 'category_products' category.id %}">
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    <div class="category-info">
+                        <h3>{{ category.name }}</h3>
+                        <p>{{ category.description|default:"Explore our latest collection." }}</p>
+                        <span class="discover-link">DISCOVER NOW</span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{% static 'js/dark_mode.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+
+            // Check local storage for dark mode preference
+            if (localStorage.getItem('dark-mode') === 'enabled') {
+                body.classList.add('dark-mode');
+            }
+        });
+    </script>
+</body>
+</html>
+

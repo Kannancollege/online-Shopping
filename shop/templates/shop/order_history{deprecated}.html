@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h1>Your Order History</h1>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <strong>Order ID:</strong> {{ order.id }} <br>
+                <strong>Date Ordered:</strong> {{ order.date_ordered }} <br>
+                <strong>Total Price:</strong> ${{ order.total_price }} <br>
+                <strong>Shipping Address:</strong> {{ order.shipping_address }} <br>
+                <a href="{% url 'order_detail' order.id %}">View Order Details</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'home' %}">Back to Homepage</a>
+</body>
+</html>

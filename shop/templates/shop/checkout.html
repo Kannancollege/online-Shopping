@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    {% load static %}
+    {% load custom_filters %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/checkout.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Checkout</h1>
+
+        <form method="post" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <h2>Shipping Address</h2>
+            <textarea name="shipping_address" placeholder="Enter your shipping address here..." required></textarea>
+
+            <h2>Your Cart</h2 ```html
+            <ul>
+                {% for item in cart_items %}
+                    <li>
+                        {{ item.product.name }} - ${{ item.product.price|floatformat:2 }} x {{ item.quantity }}
+                        <strong>Total: ${{ item.product.price|multiply:item.quantity|floatformat:2 }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <h2>Payment Method</h2>
+            <div class="payment-options">
+                <label>
+                    <input type="radio" name="payment_method" value="cash_on_delivery" checked required>
+                    Cash on Delivery
+                </label>
+            </div>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <a href="{% url 'view_cart' %}">Back to Cart</a>
+    </div>
+</body>
+</html>
